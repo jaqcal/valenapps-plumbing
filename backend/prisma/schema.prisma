@@ -1,0 +1,646 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id            String          @id @default(uuid())
+  name          String
+  users         User[]
+  customers     Customer[]
+  jobs          Job[]
+  jobAttachments JobAttachment[]
+  estimates     Estimate[]
+  invoices      Invoice[]
+  technicians   Technician[]
+  appSettings   AppSettings[]
+  emailSettings EmailSettings[]
+  entitlements  CompanyEntitlement[]
+  apiUsageDaily ApiUsageDaily[]
+  quickBooksConnection QuickBooksConnection?
+  quickBooksOAuthStates QuickBooksOAuthState[]
+  quickBooksPaymentInvoiceLinks QuickBooksPaymentInvoiceLink[]
+  invoiceNumberCounter InvoiceNumberCounter?
+  estimateNumberCounter EstimateNumberCounter?
+  refrigerantAssets RefrigerantAsset[]
+  refrigerantCylinders RefrigerantCylinder[]
+  refrigerantEvents RefrigerantEvent[]
+  refrigerantEventAttachments RefrigerantEventAttachment[]
+  refrigerantAuditLogs RefrigerantAuditLog[]
+  invites       UserInvite[]
+  stripeCustomerId String? @unique
+  stripeSubscriptionId String? @unique
+  stripeSubscriptionStatus String?
+  stripePriceId String?
+  stripePlan String?
+  stripeCurrentPeriodEnd DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model Customer {
+  id          String   @id @default(uuid())
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name        String
+  contactName String?
+  email       String?
+  phone       String?
+  address     String?
+  city        String?
+  state       String?
+  zip         String?
+  notes       String?
+  plan        String   @default("None")
+  equipment   String?
+  lastVisit   String?
+  balance     String   @default("$0")
+  rating      String   @default("A")
+  quickBooksCustomerId String?
+  quickBooksSyncToken  String?
+  quickBooksSyncStatus String?
+  quickBooksLastSyncedAt DateTime?
+  jobs        Job[]
+  estimates   Estimate[]
+  invoices    Invoice[]
+  refrigerantAssets RefrigerantAsset[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([name])
+  @@index([email])
+  @@index([companyId])
+  @@index([quickBooksCustomerId])
+  @@unique([companyId, quickBooksCustomerId])
+}
+
+model Job {
+  id         String   @id @default(uuid())
+  companyId  String
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  publicId   String
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName String
+  type       String
+  status     String   @default("Scheduled")
+  priority   String   @default("Normal")
+  tech       String?
+  assignedUserId String?
+  assignedUser User? @relation("AssignedJobs", fields: [assignedUserId], references: [id], onDelete: SetNull)
+  window     String?
+  scheduledStart DateTime?
+  scheduledEnd DateTime?
+  address    String?
+  revenue    String   @default("$0")
+  missing    String[] @default([])
+  dispatchOrder Int?
+  closeoutNotes String?
+  closeoutParts String?
+  closeoutTime  String?
+  attachments JobAttachment[]
+  refrigerantEvents RefrigerantEvent[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([status])
+  @@index([customerName])
+  @@index([companyId])
+  @@index([assignedUserId])
+  @@unique([companyId, publicId])
+}
+
+model JobAttachment {
+  id               String   @id @default(uuid())
+  companyId        String
+  company          Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  jobId            String
+  job              Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  fileName         String
+  mimeType         String?
+  fileSize         Int?
+  storageKey       String?
+  url              String?
+  uploadedByUserId String?
+  uploadedByUser   User?    @relation(fields: [uploadedByUserId], references: [id], onDelete: SetNull)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([companyId])
+  @@index([jobId])
+  @@index([uploadedByUserId])
+}
+
+model Estimate {
+  id                  String    @id @default(uuid())
+  companyId           String
+  company             Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  publicId            String
+  customerId          String?
+  customer            Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName        String
+  name                String
+  status              String    @default("Draft")
+  value               String    @default("$0")
+  note                String?
+  problemDescription  String?
+  recommendedWork     String?
+  equipment           String?
+  validUntil          String?
+  notes               String?
+  pdfFileName         String?
+  pdfGeneratedAt      DateTime?
+  pdfSentAt           DateTime?
+  pdfSentTo           String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([status])
+  @@index([customerName])
+  @@index([companyId])
+  @@unique([companyId, publicId])
+}
+
+model Invoice {
+  id           String    @id @default(uuid())
+  companyId    String
+  company      Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  publicId     String
+  sourceJobId  String?
+  customerId   String?
+  customer     Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName String
+  status       String    @default("Ready")
+  value        String    @default("$0")
+  amountCents  Int       @default(0)
+  terms        String    @default("Net 15")
+  note         String?
+  problemDescription String?
+  workDone     String?
+  notes        String?
+  lineItems    Json?
+  billingSource String @default("built_in")
+  quickBooksInvoiceId String?
+  quickBooksSyncToken String?
+  quickBooksSyncStatus String?
+  quickBooksLastSyncedAt DateTime?
+  quickBooksBalance String?
+  quickBooksTotalAmount String?
+  quickBooksPaidAt DateTime?
+  paymentStatus String @default("UNPAID")
+  pdfFileName String?
+  pdfGeneratedAt DateTime?
+  pdfSentAt DateTime?
+  pdfSentTo String?
+  quickBooksPaymentInvoiceLinks QuickBooksPaymentInvoiceLink[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([status])
+  @@index([customerName])
+  @@index([companyId])
+  @@index([sourceJobId])
+  @@index([quickBooksInvoiceId])
+  @@index([quickBooksSyncStatus])
+  @@index([paymentStatus])
+  @@unique([companyId, publicId])
+  @@unique([companyId, quickBooksInvoiceId])
+}
+
+model InvoiceNumberCounter {
+  companyId  String   @id
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  lastNumber Int      @default(3190)
+  updatedAt  DateTime @updatedAt
+}
+
+model EstimateNumberCounter {
+  companyId  String   @id
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  lastNumber Int      @default(2216)
+  updatedAt  DateTime @updatedAt
+}
+
+model User {
+  id        String   @id @default(uuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  email     String   @unique
+  password  String
+  firstName String?
+  lastName  String?
+  role      UserRole @default(ADMIN)
+  status    UserStatus @default(ACTIVE)
+  approvedAt DateTime?
+  lastSignedInAt DateTime?
+  twoFactorSecret String?
+  twoFactorEnabledAt DateTime?
+  approvedById String?
+  approvedBy User? @relation("UserApprovals", fields: [approvedById], references: [id], onDelete: SetNull)
+  approvedUsers User[] @relation("UserApprovals")
+  emailSettings EmailSettings?
+  appSettings AppSettings?
+  refreshTokens RefreshToken[]
+  createdInvites UserInvite[] @relation("InviteCreator")
+  assignedJobs Job[] @relation("AssignedJobs")
+  jobAttachments JobAttachment[]
+  technicianProfile Technician?
+  grantedEntitlements CompanyEntitlement[] @relation("GrantedCompanyEntitlements")
+  quickBooksOAuthStates QuickBooksOAuthState[]
+  assignedRefrigerantCylinders RefrigerantCylinder[] @relation("AssignedRefrigerantCylinders")
+  refrigerantEvents RefrigerantEvent[]
+  refrigerantEventAttachments RefrigerantEventAttachment[]
+  refrigerantAuditLogs RefrigerantAuditLog[] @relation("RefrigerantAuditActor")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([approvedById])
+  @@index([companyId])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rememberMe Boolean  @default(false)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Technician {
+  id                String   @id @default(uuid())
+  companyId         String
+  company           Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId            String?  @unique
+  user              User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name              String
+  role              String   @default("Technician")
+  email             String?
+  phone             String?
+  availability      String   @default("Mon-Fri")
+  serviceArea       String?
+  score             Int      @default(0)
+  defaultWindow     String?
+  routeStartAddress String?
+  certificationType String?
+  certificationNumber String?
+  certificationExpiresAt DateTime?
+  certificationDocumentName String?
+  certificationDocumentStorageKey String?
+  certificationDocumentMimeType String?
+  certificationDocumentSize Int?
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([companyId])
+  @@index([name])
+  @@index([email])
+}
+
+model RefrigerantAsset {
+  id              String             @id @default(uuid())
+  companyId       String
+  company         Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId      String?
+  customer        Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  name            String
+  siteName        String?
+  location        String?
+  equipmentType   String
+  manufacturer    String?
+  modelNumber     String?
+  serialNumber    String?
+  refrigerantType String
+  fullChargeLbs   Decimal            @db.Decimal(10, 3)
+  category        String             @default("comfort_cooling")
+  containsOds     Boolean            @default(false)
+  active          Boolean            @default(true)
+  notes           String?
+  events          RefrigerantEvent[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([companyId])
+  @@index([customerId])
+  @@index([refrigerantType])
+  @@index([active])
+}
+
+model RefrigerantCylinder {
+  id                       String   @id @default(uuid())
+  companyId                String
+  company                  Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  tag                      String
+  refrigerantType          String
+  capacityLbs              Decimal? @db.Decimal(10, 3)
+  currentLbs               Decimal  @default(0) @db.Decimal(10, 3)
+  status                   String   @default("available")
+  location                 String?
+  assignedTechnicianUserId String?
+  assignedTechnicianUser   User?    @relation("AssignedRefrigerantCylinders", fields: [assignedTechnicianUserId], references: [id], onDelete: SetNull)
+  lastServiceDate          DateTime?
+  notes                    String?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  @@unique([companyId, tag])
+  @@index([companyId])
+  @@index([refrigerantType])
+  @@index([status])
+  @@index([assignedTechnicianUserId])
+}
+
+model RefrigerantEvent {
+  id                     String            @id @default(uuid())
+  companyId              String
+  company                Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  assetId                String?
+  asset                  RefrigerantAsset? @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  jobId                  String?
+  job                    Job?              @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  technicianUserId       String?
+  technicianUser         User?             @relation(fields: [technicianUserId], references: [id], onDelete: SetNull)
+  eventType              String
+  eventDate              DateTime
+  refrigerantType        String
+  poundsAdded            Decimal?          @db.Decimal(10, 3)
+  poundsRecovered        Decimal?          @db.Decimal(10, 3)
+  poundsTransferred      Decimal?          @db.Decimal(10, 3)
+  cylinderTag            String?
+  transferRecipient      String?
+  leakInspectionMethod   String?
+  leakLocations          String[]          @default([])
+  verificationTestType   String?
+  verificationTestResult String?
+  disposalLocation       String?
+  notes                  String?
+  attachments            RefrigerantEventAttachment[]
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+
+  @@index([companyId])
+  @@index([assetId])
+  @@index([jobId])
+  @@index([eventDate])
+  @@index([eventType])
+  @@index([refrigerantType])
+}
+
+model RefrigerantEventAttachment {
+  id               String           @id @default(uuid())
+  companyId        String
+  company          Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  eventId          String
+  event            RefrigerantEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  documentType     String
+  fileName         String
+  mimeType         String?
+  fileSize         Int?
+  storageKey       String?
+  url              String?
+  uploadedByUserId String?
+  uploadedByUser   User?            @relation(fields: [uploadedByUserId], references: [id], onDelete: SetNull)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([companyId])
+  @@index([eventId])
+  @@index([uploadedByUserId])
+  @@index([documentType])
+}
+
+model RefrigerantAuditLog {
+  id                String   @id @default(uuid())
+  companyId         String
+  company           Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  performedByUserId String?
+  performedByUser   User?    @relation("RefrigerantAuditActor", fields: [performedByUserId], references: [id], onDelete: SetNull)
+  action            String
+  resourceType      String
+  resourceId        String?
+  before            Json?
+  after             Json?
+  metadata          Json?
+  createdAt         DateTime @default(now())
+
+  @@index([companyId])
+  @@index([performedByUserId])
+  @@index([resourceType])
+  @@index([resourceId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model UserInvite {
+  id          String    @id @default(uuid())
+  companyId   String
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  email       String
+  role        UserRole  @default(TECHNICIAN)
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  revokedAt   DateTime?
+  createdById String
+  createdBy   User      @relation("InviteCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+
+  @@index([companyId])
+  @@index([email])
+  @@index([expiresAt])
+  @@index([revokedAt])
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  BOOKKEEPER
+  SERVICE_MANAGER
+  TECHNICIAN
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum EntitlementStatus {
+  ACTIVE
+  PAUSED
+  CANCELED
+  EXPIRED
+}
+
+enum QuickBooksConnectionStatus {
+  CONNECTED
+  DISCONNECTED
+  ERROR
+}
+
+model CompanyEntitlement {
+  id          String            @id @default(uuid())
+  companyId   String
+  company     Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  featureKey  String
+  status      EntitlementStatus @default(ACTIVE)
+  source      String            @default("manual")
+  grantedById String?
+  grantedBy   User?             @relation("GrantedCompanyEntitlements", fields: [grantedById], references: [id], onDelete: SetNull)
+  startsAt    DateTime          @default(now())
+  expiresAt   DateTime?
+  metadata    Json?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([companyId, featureKey])
+  @@index([companyId])
+  @@index([featureKey])
+  @@index([status])
+  @@index([expiresAt])
+  @@index([grantedById])
+}
+
+model ApiUsageDaily {
+  id         String   @id @default(uuid())
+  companyId  String
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  day        DateTime
+  method     String
+  route      String
+  featureKey String?
+  count      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([companyId, day, method, route])
+  @@index([companyId])
+  @@index([day])
+  @@index([featureKey])
+}
+
+model QuickBooksConnection {
+  id                    String                     @id @default(uuid())
+  companyId             String                     @unique
+  company               Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  realmId               String
+  environment           String                     @default("sandbox")
+  status                QuickBooksConnectionStatus @default(CONNECTED)
+  encryptedAccessToken  String
+  encryptedRefreshToken String
+  accessTokenExpiresAt  DateTime
+  refreshTokenExpiresAt DateTime?
+  connectedAt           DateTime                   @default(now())
+  disconnectedAt        DateTime?
+  lastRefreshedAt       DateTime?
+  lastError             String?
+  createdAt             DateTime                   @default(now())
+  updatedAt             DateTime                   @updatedAt
+
+  @@index([realmId])
+  @@index([status])
+}
+
+model QuickBooksOAuthState {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([companyId])
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model QuickBooksWebhookEvent {
+  id            String    @id @default(uuid())
+  transactionId String?
+  realmIds      String[]  @default([])
+  payload       Json
+  status        String    @default("PENDING")
+  attempts      Int       @default(0)
+  result        Json?
+  lastError     String?
+  receivedAt    DateTime  @default(now())
+  processingAt  DateTime?
+  processedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([status])
+  @@index([transactionId])
+  @@index([receivedAt])
+  @@index([processedAt])
+}
+
+model QuickBooksPaymentInvoiceLink {
+  id                  String    @id @default(uuid())
+  companyId           String
+  company             Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  quickBooksPaymentId String
+  quickBooksInvoiceId String
+  invoiceId           String?
+  invoice             Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  paymentSyncToken    String?
+  amount              String?
+  operation           String?
+  linkedAt            DateTime  @default(now())
+  deletedAt           DateTime?
+  lastSeenAt          DateTime  @default(now())
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@unique([companyId, quickBooksPaymentId, quickBooksInvoiceId])
+  @@index([companyId])
+  @@index([quickBooksPaymentId])
+  @@index([quickBooksInvoiceId])
+  @@index([invoiceId])
+  @@index([deletedAt])
+}
+
+model AppSettings {
+  id        String   @id @default(uuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  settings  Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([companyId])
+}
+
+model EmailSettings {
+  id            String   @id @default(uuid())
+  companyId     String
+  company       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  smtpHost      String
+  smtpPort      Int      @default(587)
+  smtpSecure    Boolean  @default(false)
+  smtpUsername  String
+  smtpPassword  String
+  smtpFrom      String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([companyId])
+}

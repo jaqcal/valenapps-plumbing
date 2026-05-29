@@ -1,0 +1,659 @@
+@import "tailwindcss";
+
+/* Reset + base */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+body.app-dark-body {
+  background: #090d14;
+  color: #d7dde8;
+}
+
+.native-date-input {
+  display: block;
+  max-width: 100%;
+  min-inline-size: 0;
+  inline-size: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.native-date-input::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}
+
+.native-date-input::-webkit-datetime-edit {
+  min-width: 0;
+}
+
+.modal-scroll-frame {
+  scrollbar-color: #94a3b8 #f8fafc;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.modal-scroll-frame::-webkit-scrollbar {
+  width: 14px;
+}
+
+.modal-scroll-frame::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-left: 1px solid #e2e8f0;
+  border-radius: 999px;
+  margin: 16px 0;
+}
+
+.modal-scroll-frame::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border: 4px solid #f8fafc;
+  border-radius: 999px;
+}
+
+.modal-scroll-frame::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.modal-scroll-frame::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+  width: 0;
+}
+
+.dashboard-hero-card {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  box-shadow:
+    0 18px 45px rgb(37 99 235 / 0.14),
+    0 0 0 1px rgb(147 197 253 / 0.7);
+}
+
+.closeout-progress-panel {
+  background: rgb(255 255 255 / 0.48);
+}
+
+.closeout-progress-track {
+  background: #dbe4ef;
+}
+
+.closeout-progress-fill {
+  background: #2563eb;
+}
+
+.invoice-qb-badge {
+  background: #f1efff !important;
+  color: #5b4a9c !important;
+  --tw-ring-color: #ddd6fe !important;
+}
+
+.refrigerant-leak-area {
+  fill: rgb(254 243 199 / 0.58);
+}
+
+.dashboard-summary-tile:hover {
+  background: rgb(255 255 255 / 0.58);
+}
+
+.calendar-event {
+  border: 1px solid;
+}
+
+.calendar-event-sky {
+  background: #e0f2fe;
+  border-color: #bae6fd;
+  color: #075985;
+}
+
+.calendar-event-sage {
+  background: #dff6eb;
+  border-color: #b9e6d0;
+  color: #166044;
+}
+
+.calendar-event-bronze {
+  background: #f7e6cf;
+  border-color: #edd2ad;
+  color: #814c17;
+}
+
+.calendar-event-violet {
+  background: #e9e5ff;
+  border-color: #d4ccff;
+  color: #4c3d95;
+}
+
+.calendar-event-rose {
+  background: #fde2e4;
+  border-color: #f8c9ce;
+  color: #9f1239;
+}
+
+.calendar-event-cyan {
+  background: #d7f5f7;
+  border-color: #aee8ec;
+  color: #0e6470;
+}
+
+.calendar-event-slate {
+  background: #e8eef5;
+  border-color: #d3dde8;
+  color: #334155;
+}
+
+.app-dark {
+  background: #090d14 !important;
+  color: #d7dde8 !important;
+}
+
+.app-dark .bg-white,
+.app-dark .bg-white\/50,
+.app-dark .bg-white\/70,
+.app-dark .bg-white\/80,
+.app-dark .bg-white\/90,
+.app-dark .bg-white\/95 {
+  background-color: #111722 !important;
+}
+
+.app-dark .bg-slate-50,
+.app-dark .bg-slate-100,
+.app-dark .bg-slate-100\/80 {
+  background-color: #151c28 !important;
+}
+
+.app-dark .bg-blue-50,
+.app-dark .hover\:bg-blue-50:hover,
+.app-dark .hover\:bg-blue-50\/50:hover {
+  background-color: #172554 !important;
+}
+
+.app-dark .text-blue-950,
+.app-dark .text-blue-900 {
+  color: #dbeafe !important;
+}
+
+.app-dark .border-blue-100,
+.app-dark .border-blue-200 {
+  border-color: #1e3a8a !important;
+}
+
+.app-dark .theme-toggle-active {
+  background-color: #4058d6 !important;
+  color: #eef2ff !important;
+  box-shadow: 0 0 0 1px rgb(129 140 248 / 0.38), 0 10px 24px rgb(3 7 18 / 0.34) !important;
+}
+
+.app-dark .theme-toggle-track {
+  border-color: #334155 !important;
+  box-shadow: 0 0 0 1px rgb(51 65 85 / 0.7) !important;
+}
+
+.app-dark .brand-logo-shell {
+  background-color: #1e293b !important;
+  --tw-ring-color: rgb(148 163 184 / 0.24) !important;
+  box-shadow: 0 0 0 1px rgb(148 163 184 / 0.18), 0 10px 22px rgb(2 6 23 / 0.26) !important;
+}
+
+.app-dark .brand-logo-shell img {
+  filter: brightness(1.16) contrast(1.06) drop-shadow(0 4px 5px rgb(2 6 23 / 0.26));
+}
+
+.app-dark .refrigerant-usage-filters {
+  background-color: #0f172a !important;
+}
+
+.app-dark .dashboard-hero-card {
+  background: linear-gradient(180deg, #172033 0%, #111827 100%) !important;
+  border-color: rgb(96 165 250 / 0.48) !important;
+  box-shadow:
+    0 18px 50px rgb(3 7 18 / 0.42),
+    0 0 0 1px rgb(96 165 250 / 0.22) !important;
+}
+
+.app-dark .closeout-progress-panel {
+  background: rgb(17 24 39 / 0.72) !important;
+  border-color: rgb(96 165 250 / 0.26) !important;
+}
+
+.app-dark .closeout-progress-track {
+  background: rgb(51 65 85 / 0.88) !important;
+  box-shadow: inset 0 1px 2px rgb(2 6 23 / 0.35);
+}
+
+.app-dark .closeout-progress-fill {
+  background: linear-gradient(90deg, #5364e6 0%, #5b7cff 100%) !important;
+  box-shadow: 0 0 14px rgb(91 124 255 / 0.28);
+}
+
+.app-dark .dashboard-summary-tile:hover {
+  background: #202938 !important;
+}
+
+.app-dark .dashboard-summary-grid > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(96 165 250 / 0.24) !important;
+}
+
+.app-dark .invoice-qb-badge {
+  background: rgb(88 80 142 / 0.24) !important;
+  color: #c9c3ec !important;
+  --tw-ring-color: rgb(167 139 250 / 0.28) !important;
+}
+
+.app-dark .refrigerant-leak-area {
+  fill: rgb(146 104 53 / 0.28);
+}
+
+.app-dark .service-pipeline-column {
+  border-color: rgb(96 165 250 / 0.24) !important;
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 0.14);
+}
+
+.app-dark .service-pipeline-column-dragging {
+  border-color: rgb(129 140 248 / 0.34) !important;
+}
+
+.app-dark .calendar-event {
+  box-shadow: none !important;
+}
+
+.app-dark .calendar-event-sky {
+  background: rgb(62 91 119 / 0.38) !important;
+  border-color: rgb(125 166 194 / 0.35) !important;
+  color: #b8d4e7 !important;
+}
+
+.app-dark .calendar-event-sage {
+  background: rgb(39 83 72 / 0.42) !important;
+  border-color: rgb(135 185 168 / 0.34) !important;
+  color: #b7d9cc !important;
+}
+
+.app-dark .calendar-event-bronze {
+  background: rgb(92 64 35 / 0.44) !important;
+  border-color: rgb(193 151 96 / 0.34) !important;
+  color: #e3c79e !important;
+}
+
+.app-dark .calendar-event-violet {
+  background: rgb(74 68 126 / 0.4) !important;
+  border-color: rgb(154 146 211 / 0.34) !important;
+  color: #c9c3ec !important;
+}
+
+.app-dark .calendar-event-rose {
+  background: rgb(101 48 61 / 0.4) !important;
+  border-color: rgb(196 124 139 / 0.32) !important;
+  color: #efc0ca !important;
+}
+
+.app-dark .calendar-event-cyan {
+  background: rgb(38 89 98 / 0.38) !important;
+  border-color: rgb(125 188 196 / 0.32) !important;
+  color: #b8dde2 !important;
+}
+
+.app-dark .calendar-event-slate {
+  background: rgb(47 58 73 / 0.5) !important;
+  border-color: rgb(125 139 159 / 0.28) !important;
+  color: #c5cfda !important;
+}
+
+.app-dark .text-slate-950,
+.app-dark .text-slate-900,
+.app-dark .text-slate-800,
+.app-dark .text-slate-700 {
+  color: #dbe3ef !important;
+}
+
+.app-dark .text-slate-600,
+.app-dark .text-slate-500,
+.app-dark .text-slate-400 {
+  color: #9aa8ba !important;
+}
+
+.app-dark .text-white {
+  color: #eef2f7 !important;
+}
+
+.app-dark .border-slate-100,
+.app-dark .border-slate-200,
+.app-dark .border-slate-200\/80,
+.app-dark .ring-slate-200,
+.app-dark .ring-slate-200\/70 {
+  border-color: #334155 !important;
+}
+
+.app-dark .shadow-slate-200\/60,
+.app-dark .shadow-slate-300\/70 {
+  --tw-shadow-color: rgb(2 6 23 / 0.45) !important;
+}
+
+.app-dark input,
+.app-dark select,
+.app-dark textarea {
+  background-color: #151c28 !important;
+  border-color: #344154 !important;
+  color: #dbe3ef !important;
+}
+
+.app-dark input:focus,
+.app-dark select:focus,
+.app-dark textarea:focus {
+  background-color: #0f172a !important;
+}
+
+.app-dark .modal-scroll-frame {
+  scrollbar-color: #475569 #0f172a;
+}
+
+.app-dark .modal-scroll-frame::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-left-color: #334155;
+}
+
+.app-dark .modal-scroll-frame::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-color: #0f172a;
+}
+
+.app-dark .modal-scroll-frame::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.app-accent-emerald {
+  --accent-50: #ecfdf5;
+  --accent-100: #d1fae5;
+  --accent-200: #a7f3d0;
+  --accent-300: #6ee7b7;
+  --accent-400: #34d399;
+  --accent-500: #10b981;
+  --accent-600: #059669;
+  --accent-700: #047857;
+  --accent-900: #064e3b;
+  --accent-950: #022c22;
+}
+
+.app-accent-amber {
+  --accent-50: #fffbeb;
+  --accent-100: #fef3c7;
+  --accent-200: #fde68a;
+  --accent-300: #fcd34d;
+  --accent-400: #fbbf24;
+  --accent-500: #f59e0b;
+  --accent-600: #d97706;
+  --accent-700: #b45309;
+  --accent-900: #78350f;
+  --accent-950: #451a03;
+}
+
+.app-accent-violet {
+  --accent-50: #f5f3ff;
+  --accent-100: #ede9fe;
+  --accent-200: #ddd6fe;
+  --accent-300: #c4b5fd;
+  --accent-400: #a78bfa;
+  --accent-500: #8b5cf6;
+  --accent-600: #7c3aed;
+  --accent-700: #6d28d9;
+  --accent-900: #4c1d95;
+  --accent-950: #2e1065;
+}
+
+.app-accent-emerald .bg-blue-50,
+.app-accent-amber .bg-blue-50,
+.app-accent-violet .bg-blue-50 {
+  background-color: var(--accent-50) !important;
+}
+
+.app-accent-emerald .bg-blue-600,
+.app-accent-amber .bg-blue-600,
+.app-accent-violet .bg-blue-600 {
+  background-color: var(--accent-600) !important;
+}
+
+.app-accent-emerald .hover\:bg-blue-50:hover,
+.app-accent-emerald .hover\:bg-blue-50\/50:hover,
+.app-accent-amber .hover\:bg-blue-50:hover,
+.app-accent-amber .hover\:bg-blue-50\/50:hover,
+.app-accent-violet .hover\:bg-blue-50:hover,
+.app-accent-violet .hover\:bg-blue-50\/50:hover {
+  background-color: var(--accent-50) !important;
+}
+
+.app-accent-emerald .hover\:bg-blue-500:hover,
+.app-accent-amber .hover\:bg-blue-500:hover,
+.app-accent-violet .hover\:bg-blue-500:hover {
+  background-color: var(--accent-500) !important;
+}
+
+.app-accent-emerald .text-blue-600,
+.app-accent-amber .text-blue-600,
+.app-accent-violet .text-blue-600 {
+  color: var(--accent-600) !important;
+}
+
+.app-accent-emerald .text-blue-700,
+.app-accent-amber .text-blue-700,
+.app-accent-violet .text-blue-700 {
+  color: var(--accent-700) !important;
+}
+
+.app-accent-emerald .text-blue-900,
+.app-accent-emerald .text-blue-950,
+.app-accent-amber .text-blue-900,
+.app-accent-amber .text-blue-950,
+.app-accent-violet .text-blue-900,
+.app-accent-violet .text-blue-950 {
+  color: var(--accent-900) !important;
+}
+
+.app-accent-emerald .text-blue-100,
+.app-accent-amber .text-blue-100,
+.app-accent-violet .text-blue-100 {
+  color: var(--accent-100) !important;
+}
+
+.app-accent-emerald .border-blue-100,
+.app-accent-amber .border-blue-100,
+.app-accent-violet .border-blue-100 {
+  border-color: var(--accent-100) !important;
+}
+
+.app-accent-emerald .border-blue-200,
+.app-accent-amber .border-blue-200,
+.app-accent-violet .border-blue-200 {
+  border-color: var(--accent-200) !important;
+}
+
+.app-accent-emerald .focus\:border-blue-400:focus,
+.app-accent-amber .focus\:border-blue-400:focus,
+.app-accent-violet .focus\:border-blue-400:focus {
+  border-color: var(--accent-400) !important;
+}
+
+.app-accent-emerald .focus\:ring-blue-50:focus,
+.app-accent-amber .focus\:ring-blue-50:focus,
+.app-accent-violet .focus\:ring-blue-50:focus {
+  --tw-ring-color: var(--accent-50) !important;
+}
+
+.app-accent-emerald .focus\:ring-blue-100:focus,
+.app-accent-amber .focus\:ring-blue-100:focus,
+.app-accent-violet .focus\:ring-blue-100:focus {
+  --tw-ring-color: var(--accent-100) !important;
+}
+
+.app-accent-emerald .focus\:ring-blue-500:focus,
+.app-accent-amber .focus\:ring-blue-500:focus,
+.app-accent-violet .focus\:ring-blue-500:focus {
+  --tw-ring-color: var(--accent-500) !important;
+}
+
+.app-accent-emerald .ring-blue-100,
+.app-accent-amber .ring-blue-100,
+.app-accent-violet .ring-blue-100 {
+  --tw-ring-color: var(--accent-100) !important;
+}
+
+.app-accent-emerald .ring-blue-300,
+.app-accent-amber .ring-blue-300,
+.app-accent-violet .ring-blue-300 {
+  --tw-ring-color: var(--accent-300) !important;
+}
+
+.app-accent-emerald .shadow-blue-200,
+.app-accent-amber .shadow-blue-200,
+.app-accent-violet .shadow-blue-200 {
+  --tw-shadow-color: color-mix(in srgb, var(--accent-200) 72%, transparent) !important;
+}
+
+.app-accent-emerald .shadow-blue-950\/30,
+.app-accent-amber .shadow-blue-950\/30,
+.app-accent-violet .shadow-blue-950\/30 {
+  --tw-shadow-color: color-mix(in srgb, var(--accent-950) 30%, transparent) !important;
+}
+
+.app-dark .bg-slate-50\/60,
+.app-dark .bg-slate-50\/70,
+.app-dark .bg-slate-50\/80,
+.app-dark .bg-slate-100\/80 {
+  background-color: rgb(18 25 36 / 0.78) !important;
+}
+
+.app-dark .bg-slate-200,
+.app-dark .hover\:bg-slate-50:hover,
+.app-dark .hover\:bg-slate-100:hover,
+.app-dark .hover\:bg-slate-200:hover,
+.app-dark .hover\:bg-white:hover {
+  background-color: #202938 !important;
+}
+
+.app-dark .bg-blue-50,
+.app-dark .bg-blue-50\/50,
+.app-dark .bg-blue-50\/60,
+.app-dark .bg-blue-50\/70,
+.app-dark .hover\:bg-blue-50:hover,
+.app-dark .hover\:bg-blue-50\/50:hover,
+.app-dark .hover\:bg-blue-50\/60:hover,
+.app-dark .hover\:bg-blue-50\/70:hover {
+  background-color: rgb(67 56 202 / 0.22) !important;
+}
+
+.app-dark .bg-amber-50,
+.app-dark .bg-amber-50\/40,
+.app-dark .hover\:bg-amber-50:hover {
+  background-color: rgb(92 59 28 / 0.5) !important;
+}
+
+.app-dark .bg-emerald-50,
+.app-dark .hover\:bg-emerald-50:hover {
+  background-color: rgb(31 77 67 / 0.48) !important;
+}
+
+.app-dark .bg-red-50,
+.app-dark .hover\:bg-red-50:hover {
+  background-color: rgb(112 38 48 / 0.38) !important;
+}
+
+.app-dark .bg-blue-600 {
+  background-color: #4f5fd5 !important;
+}
+
+.app-dark .hover\:bg-blue-500:hover {
+  background-color: #6170e4 !important;
+}
+
+.app-dark .text-blue-600,
+.app-dark .text-blue-700 {
+  color: #9aa7ff !important;
+}
+
+.app-dark .ring-blue-100,
+.app-dark .border-blue-100,
+.app-dark .border-blue-200 {
+  border-color: rgb(129 140 248 / 0.32) !important;
+  --tw-ring-color: rgb(129 140 248 / 0.28) !important;
+}
+
+.app-dark .text-emerald-700,
+.app-dark .text-green-700 {
+  color: #9ccfbe !important;
+}
+
+.app-dark .compliance-score-badge {
+  background-color: rgb(6 95 70 / 0.72) !important;
+  color: #d1fae5 !important;
+  --tw-ring-color: rgb(16 185 129 / 0.2) !important;
+}
+
+.app-dark .ring-emerald-100,
+.app-dark .border-emerald-100,
+.app-dark .border-green-100 {
+  border-color: rgb(156 207 190 / 0.28) !important;
+  --tw-ring-color: rgb(156 207 190 / 0.24) !important;
+}
+
+.app-dark .text-amber-700,
+.app-dark .text-orange-700 {
+  color: #e5b979 !important;
+}
+
+.app-dark .ring-amber-100,
+.app-dark .border-amber-100,
+.app-dark .border-amber-200,
+.app-dark .border-orange-100,
+.app-dark .border-orange-200 {
+  border-color: rgb(229 185 121 / 0.3) !important;
+  --tw-ring-color: rgb(229 185 121 / 0.25) !important;
+}
+
+.app-dark .font-bold {
+  font-weight: 650;
+}
+
+.app-dark.app-accent-emerald .bg-blue-50,
+.app-dark.app-accent-emerald .bg-blue-50\/50,
+.app-dark.app-accent-emerald .bg-blue-50\/60,
+.app-dark.app-accent-emerald .bg-blue-50\/70,
+.app-dark.app-accent-emerald .hover\:bg-blue-50:hover,
+.app-dark.app-accent-emerald .hover\:bg-blue-50\/50:hover,
+.app-dark.app-accent-emerald .hover\:bg-blue-50\/60:hover,
+.app-dark.app-accent-emerald .hover\:bg-blue-50\/70:hover {
+  background-color: rgb(6 78 59 / 0.34) !important;
+}
+
+.app-dark.app-accent-amber .bg-blue-50,
+.app-dark.app-accent-amber .bg-blue-50\/50,
+.app-dark.app-accent-amber .bg-blue-50\/60,
+.app-dark.app-accent-amber .bg-blue-50\/70,
+.app-dark.app-accent-amber .hover\:bg-blue-50:hover,
+.app-dark.app-accent-amber .hover\:bg-blue-50\/50:hover,
+.app-dark.app-accent-amber .hover\:bg-blue-50\/60:hover,
+.app-dark.app-accent-amber .hover\:bg-blue-50\/70:hover {
+  background-color: rgb(120 53 15 / 0.36) !important;
+}
+
+.app-dark.app-accent-violet .bg-blue-50,
+.app-dark.app-accent-violet .bg-blue-50\/50,
+.app-dark.app-accent-violet .bg-blue-50\/60,
+.app-dark.app-accent-violet .bg-blue-50\/70,
+.app-dark.app-accent-violet .hover\:bg-blue-50:hover,
+.app-dark.app-accent-violet .hover\:bg-blue-50\/50:hover,
+.app-dark.app-accent-violet .hover\:bg-blue-50\/60:hover,
+.app-dark.app-accent-violet .hover\:bg-blue-50\/70:hover {
+  background-color: rgb(76 29 149 / 0.34) !important;
+}

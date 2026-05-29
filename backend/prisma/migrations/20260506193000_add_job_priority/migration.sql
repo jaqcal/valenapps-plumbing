@@ -1,0 +1,1 @@
+ALTER TABLE "Job" ADD COLUMN "priority" TEXT NOT NULL DEFAULT 'Normal';

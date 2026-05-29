@@ -1,0 +1,5 @@
+ALTER TABLE "Estimate"
+ADD COLUMN "pdfFileName" TEXT,
+ADD COLUMN "pdfGeneratedAt" TIMESTAMP(3),
+ADD COLUMN "pdfSentAt" TIMESTAMP(3),
+ADD COLUMN "pdfSentTo" TEXT;

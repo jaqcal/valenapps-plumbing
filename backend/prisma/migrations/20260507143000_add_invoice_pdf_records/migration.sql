@@ -1,0 +1,4 @@
+ALTER TABLE "Invoice" ADD COLUMN "pdfFileName" TEXT;
+ALTER TABLE "Invoice" ADD COLUMN "pdfGeneratedAt" TIMESTAMP(3);
+ALTER TABLE "Invoice" ADD COLUMN "pdfSentAt" TIMESTAMP(3);
+ALTER TABLE "Invoice" ADD COLUMN "pdfSentTo" TEXT;
